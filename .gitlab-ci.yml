@@ -1,0 +1,12 @@
+pages:
+  stage: deploy
+  script:
+    - mkdir -p public
+    - cp index.html public/
+    - cp style.css public/
+    - cp game.js public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main

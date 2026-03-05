@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Love Bomb 💣❤️</title>
+  <meta name="description"
+    content="Love Bomb — a chaotic 2-player reflex game for couples. Throw the bomb, dodge the blast!">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💣</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== TITLE SCREEN ===== -->
+  <div id="screen-title" class="screen active">
+    <div class="title-logo">
+      <span class="title-bomb">💣</span>
+      <h1>Love Bomb</h1>
+      <span class="title-heart">❤️</span>
+    </div>
+    <p class="tagline">Throw it. Catch it. Don't blow up.</p>
+    <div class="menu-buttons">
+      <button id="btn-create" class="btn btn-primary">Create Game</button>
+      <button id="btn-join-show" class="btn btn-secondary">Join Game</button>
+    </div>
+    <div id="join-form" class="join-form hidden">
+      <input id="input-room" type="text" maxlength="5" placeholder="Room Code" autocomplete="off" spellcheck="false">
+      <button id="btn-join" class="btn btn-primary">Join</button>
+    </div>
+    <div class="sound-toggle">
+      <button id="btn-sound" class="btn-icon" title="Toggle Sound">🔊</button>
+    </div>
+  </div>
+
+  <!-- ===== LOBBY SCREEN ===== -->
+  <div id="screen-lobby" class="screen">
+    <h2>Waiting for Player…</h2>
+    <div class="room-code-box">
+      <p>Share this code:</p>
+      <div id="room-code" class="room-code">-----</div>
+      <button id="btn-copy" class="btn btn-small">Copy Code</button>
+    </div>
+    <div class="loader"><span></span><span></span><span></span></div>
+    <button id="btn-back-lobby" class="btn btn-ghost">← Back</button>
+  </div>
+
+  <!-- ===== GAME SCREEN ===== -->
+  <div id="screen-game" class="screen">
+    <div id="scoreboard" class="scoreboard">
+      <div class="player-score" id="score-self">
+        <span class="player-label">Dramebaaz</span>
+        <span class="hearts" id="hearts-self">❤️❤️❤️</span>
+      </div>
+      <div class="vs">VS</div>
+      <div class="player-score" id="score-opponent">
+        <span class="player-label">Cutie</span>
+        <span class="hearts" id="hearts-opponent">❤️❤️❤️</span>
+      </div>
+    </div>
+    <div class="canvas-wrapper">
+      <canvas id="game-canvas"></canvas>
+    </div>
+    <div id="game-message" class="game-message"></div>
+    <div id="miss-indicator" class="miss-indicator hidden">MISS! -10% ⏱️</div>
+  </div>
+
+  <!-- ===== MATCH RESULT SCREEN ===== -->
+  <div id="screen-result" class="screen">
+    <div id="result-content" class="result-content">
+      <h2 id="result-title">🎉 You Win!</h2>
+      <p id="result-subtitle">The bomb chose wisely.</p>
+    </div>
+    <div class="result-buttons">
+      <button id="btn-rematch" class="btn btn-primary">Rematch 🔄</button>
+      <button id="btn-quit" class="btn btn-ghost">Quit</button>
+    </div>
+  </div>
+
+  <!-- ===== DISCONNECT OVERLAY ===== -->
+  <div id="overlay-disconnect" class="overlay hidden">
+    <div class="overlay-box">
+      <h2>😢 Disconnected</h2>
+      <p>Your partner left the game.</p>
+      <button id="btn-back-title" class="btn btn-primary">Back to Title</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="game.js"></script>
+</body>
+
+</html>
